@@ -39,6 +39,12 @@ on:
         default: 'y'
         type: choice
         options: ['y', 'n']
+      ntsync:
+        description: 'NTsync 支持 (y/n)'
+        required: true
+        default: 'y'
+        type: choice
+        options: ['y', 'n']
       ssg:
         description: 'SSG IO 调度 (y/n)'
         required: true
@@ -116,6 +122,7 @@ jobs:
           BBR_IN:          ${{ inputs.bbr          || 'y' }}
           MFY_IN:          ${{ inputs.mountify     || 'y' }}
           DS_IN:           ${{ inputs.droidspaces  || 'y' }}
+          NTSYNC_IN:       ${{ inputs.ntsync       || 'y' }}
           SSG_IN:          ${{ inputs.ssg          || 'y' }}
           BBG_IN:          ${{ inputs.bbg          || 'y' }}
         run: |
@@ -129,6 +136,7 @@ jobs:
             "${BBR_IN}" \
             "${MFY_IN}" \
             "${DS_IN}" \
+            "${NTSYNC_IN}" \
             "${SSG_IN}" \
             "${BBG_IN}" \
           | bash build.sh
