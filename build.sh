@@ -228,7 +228,6 @@ fi
 
 # Montfy支持
 if [[ "${MFY_STAT}" =~ ^[yY]$ ]]; then
-
 	MFY_V="+Mountify"
 cat >>${DEFCONFIG_FILE}<<EOF
 CONFIG_TMPFS_XATTR=y
