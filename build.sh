@@ -83,9 +83,9 @@ read -p "Netfilter/IPSET支持(y/n): " NET_STAT
 read -p "TCP拥塞控制算法BBR (y/n): " BBR_STAT
 read -p "是否启用Montfy支持(y/n)：" MFY_STAT
 read -p "是否启用Droidspaces支持(y/n)：" DS_STAT
+read -p "是否启用NTsync支持 (y/n)：" NTSYNC_STAT
 read -p "SSG IO调度 (y/n): " SSG_STAT
 read -p "BBG基带守护 (y/n): " BBG_STAT
-
 # 环境变量的
 export PATH=${HOME}/android_kernel/build-tools/llvm/bin:${PATH} #llvm工具链
 export KERNEL_DIR=${HOME}/android_kernel/android_nx721j_kernel #内核源码文件夹
@@ -228,6 +228,7 @@ fi
 
 # Montfy支持
 if [[ "${MFY_STAT}" =~ ^[yY]$ ]]; then
+
 	MFY_V="+Mountify"
 cat >>${DEFCONFIG_FILE}<<EOF
 CONFIG_TMPFS_XATTR=y
@@ -277,6 +278,18 @@ CONFIG_NETFILTER_XT_TARGET_REJECT=y
 CONFIG_NETFILTER_XT_TARGET_LOG=y
 CONFIG_NETFILTER_XT_MATCH_RECENT=y
 CONFIG_USER_NS=y
+EOF
+fi
+
+# NTsync 支持
+if [[ "${NTSYNC_STAT}" =~ ^[yY]$ ]]; then
+	export NTSYNC_V="+NTSync"
+	[ ! -f "${PWD}/ntsync_base.patch" ] && wget https://raw.githubusercontent.com/WildKernels/kernel_patches/refs/heads/main/common/ntsync/ntsync_base.patch
+	[ ! -f "${PWD}/ntsync_compat_android14-6.1.patch" ] && wget https://raw.githubusercontent.com/WildKernels/kernel_patches/refs/heads/main/common/ntsync/ntsync_compat_android14-6.1.patch
+	[ ! -f "${KERNEL_DIR}/drivers/misc/ntsync.c" ] && patch -p1 -d ${KERNEL_DIR} < ntsync_base.patch
+	patch -p1 -d ${KERNEL_DIR} < ntsync_compat_android14-6.1.patch
+	cat >>${DEFCONFIG_FILE}<<EOF
+CONFIG_NTSYNC=y
 EOF
 fi
 
@@ -363,9 +376,9 @@ EOF
 # 打包AnyKrrnel3刷机包
 cp -v ${OUT_DIR}/arch/arm64/boot/Image ${HOME}/android_kernel/AnyKernel3
 cd ${HOME}/android_kernel/AnyKernel3
-zip -r9v ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}-$(date +%Y-%m-%d).zip *
+zip -r9v ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}-$(date +%Y-%m-%d).zip *
 
 echo "====================================="
 echo "编译完成！输出文件："
-ls ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}-*.zip
+ls ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}-*.zip
 echo "====================================="
