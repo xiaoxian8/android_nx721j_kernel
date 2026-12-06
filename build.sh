@@ -335,11 +335,8 @@ ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 make ${args} olddefconfig
 
 # 编译内核
-if [[ "${KERNELSU_TAG}" =~ ^[m]$ ]]; then
-    make ${args} KCFLAGS="-Wno-implicit-fallthrough -Wno-unused-but-set-variable -Wno-unused-variable" Image
-else
-    make ${args} Image
-fi
+make ${args} Image
+
 :<<EOF
 #重新设置环境变量
 unset PATH
