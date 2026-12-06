@@ -8,7 +8,7 @@ echo "
 # KernelSU原版
 kernelsu_office() {
 	curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s main
-	[[ "${SUSFS_STAT}" =~ ^[yY]$ ]] && patch -p1 -F3 -d ${KERNEL_DIR}/KernelSU < ${HOME}/android_kernel/susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch
+	[[ "${SUSFS_STAT}" =~ ^[yY]$ ]] && patch -p1 -d ${KERNEL_DIR}/KernelSU < ${HOME}/android_kernel/susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch
 	KSU_BRANCH="-KernelSU"
 }
 # kernelSU-Next
