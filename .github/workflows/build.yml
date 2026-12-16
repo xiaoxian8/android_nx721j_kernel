@@ -45,6 +45,12 @@ on:
         default: 'y'
         type: choice
         options: ['y', 'n']
+      nomount:
+        description: 'NoMount 支持 (y/n)'
+        required: true
+        default: 'y'
+        type: choice
+        options: ['y', 'n']
       ssg:
         description: 'SSG IO 调度 (y/n)'
         required: true
