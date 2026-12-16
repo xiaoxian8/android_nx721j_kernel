@@ -166,6 +166,8 @@ case ${KERNELSU_TAG} in
 			cd ${KERNEL_DIR}/KernelSU
 		elif [ -d KernelSU-Next ]; then
 			cd ${KERNEL_DIR}/KernelSU-Next
+		elif [ -d FinaSU ]; then
+		    cd ${KERNEL_DIR}/FinaSU
 		fi
 		if [[ "${KERNELSU_TAG}" =~ ^[125]$ ]]; then
 			KSU_VERSION=_$(expr 30000 + $(git rev-list --count remotes/origin/HEAD 2>/dev/null || echo 0))
