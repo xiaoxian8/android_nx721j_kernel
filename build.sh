@@ -31,8 +31,13 @@ sukisu() {
 	}
 # BaKaSU
 bakasu() {
-	curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s sync-up
+	curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s dev
 	KSU_BRANCH="-BaKaSU"
+}
+# FinaSU
+finasu() {
+    curl -LSs "https://raw.githubusercontent.com/LyraVoid/FinaSU/refs/heads/master/kernel/setup.sh" | bash -s dev
+	KSU_BRANCH="-FinaSU"
 }
 # 为内核打入SuSFS补丁
 susfs_patch() {
@@ -76,6 +81,7 @@ echo "###############################
 # 2.KernelSU-Next
 # 3.SukiSU Nova
 # 4.BaKaSU
+# 5.FinaSU
 ###############################"
 read -p "请选择你的KernelSU管理器(填数字)：" KERNELSU_TAG
 read -p "是否启用susfs4ks(y/n)：" SUSFS_STAT
@@ -138,12 +144,13 @@ sed -i 's/ -dirty//g' "${KERNEL_DIR}/scripts/setlocalversion"
 
 # 判断并加入KernelSU和SuSFS
 case ${KERNELSU_TAG} in
-	1|3|4)
+	1|3|4|5)
 		[[ "${SUSFS_STAT}" =~ ^[yY]$ ]] && update_susfs && susfs_patch
 		cd ${KERNEL_DIR}
 		[[ "${KERNELSU_TAG}" == "1" ]] && kernelsu_office
 		[[ "${KERNELSU_TAG}" == "3" ]] && sukisu
 		[[ "${KERNELSU_TAG}" == "4" ]] && bakasu
+		[[ "${KERNELSU_TAG}" == "5" ]] && finasu
 		;;
 		2)
 		[[ "${SUSFS_STAT}" =~ ^[yY]$ ]] && update_next_susfs && next_susfs_patch
@@ -159,7 +166,7 @@ case ${KERNELSU_TAG} in
 		elif [ -d KernelSU-Next ]; then
 			cd ${KERNEL_DIR}/KernelSU-Next
 		fi
-		if [[ "${KERNELSU_TAG}" =~ ^[12]$ ]]; then
+		if [[ "${KERNELSU_TAG}" =~ ^[125]$ ]]; then
 			KSU_VERSION=_$(expr 30000 + $(git rev-list --count remotes/origin/HEAD 2>/dev/null || echo 0))
 		fi
 		if [[ "${KERNELSU_TAG}" == "3" ]]; then
