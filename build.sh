@@ -349,7 +349,11 @@ ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 make ${args} olddefconfig
 
 # 编译内核
-make ${args} Image
+if [[ "${KERNELSU_TAG}" == "5" ]]; then
+    make ${args} KSU_REQUIRE_PREINIT=1 Image
+else
+    make ${args} Image
+fi
 
 :<<EOF
 #重新设置环境变量
