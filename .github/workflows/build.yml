@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       kernelsu_tag:
-        description: 'KernelSU 管理器 (1=KernelSU 2=KernelSU-Next 3=SukiSU 4=BaKaSU)'
+        description: 'KernelSU 管理器 (1=KernelSU 2=KernelSU-Next 3=SukiSU 4=BaKaSU 5=FinaSU)'
         required: true
         default: '2'
         type: choice
-        options: ['1', '2', '3', '4','No KernelSU']
+        options: ['1', '2', '3', '4', '5', 'No KernelSU']
       susfs:
         description: '启用 susfs4ksu (y/n)'
         required: true
