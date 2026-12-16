@@ -161,7 +161,7 @@ esac
 
 # 获取KernelSU版本以及加入SuSF默认配置
 case ${KERNELSU_TAG} in
-	1|2|3|4)
+	1|2|3|4|5)
 		if [ -d KernelSU ]; then
 			cd ${KERNEL_DIR}/KernelSU
 		elif [ -d KernelSU-Next ]; then
