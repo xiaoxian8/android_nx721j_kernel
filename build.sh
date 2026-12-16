@@ -90,6 +90,7 @@ read -p "TCP拥塞控制算法BBR (y/n): " BBR_STAT
 read -p "是否启用Montfy支持(y/n)：" MFY_STAT
 read -p "是否启用Droidspaces支持(y/n)：" DS_STAT
 read -p "是否启用NTsync支持 (y/n)：" NTSYNC_STAT
+read -p "是否启用NoMount支持 (y/n)：" NOMOUNT_STAT
 read -p "SSG IO调度 (y/n): " SSG_STAT
 read -p "BBG基带守护 (y/n): " BBG_STAT
 # 环境变量的
@@ -299,6 +300,12 @@ CONFIG_NTSYNC=y
 EOF
 fi
 
+# NoMount 支持
+if [[ "${NOMOUNT_STAT}" =~ ^[yY]$ ]]; then
+curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
+export NOMOUNT_V="+NoMount"
+fi
+
 # Fail2ban 支持，Droidspaces必要条件
 if [[ "${DS_STAT}" =~ ^[yY]$ && ! "${NET_STAT}" =~ ^[yY]$ ]]; then
 	cat >>${DEFCONFIG_FILE}<<EOF
@@ -379,9 +386,9 @@ EOF
 # 打包AnyKrrnel3刷机包
 cp -v ${OUT_DIR}/arch/arm64/boot/Image ${HOME}/android_kernel/AnyKernel3
 cd ${HOME}/android_kernel/AnyKernel3
-zip -r9v ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}-$(date +%Y-%m-%d).zip *
+zip -r9v ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}${NOMOUNT_V}-$(date +%Y-%m-%d).zip *
 
 echo "====================================="
 echo "编译完成！输出文件："
-ls ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}-*.zip
+ls ${OUT_DIR}/AnyKernel3${KSU_BRANCH}${KSU_VERSION}${SUSFS_V}${BBR_V}${NET_V}${MFY_V}${DDP_V}${SSG_V}${BBG_V}${NTSYNC_V}${NOMOUNT_V}-*.zip
 echo "====================================="
