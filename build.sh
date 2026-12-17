@@ -111,7 +111,7 @@ export KBUILD_BUILD_VERSION=1
 
 # 下载内核源码以及构建工具
 [ ! -d "${HOME}/android_kernel" ] && mkdir ${HOME}/android_kernel
-[ ! -d "${KERNEL_DIR}" ] && git clone https://github.com/xiaoxian8/android_nx721j_kernel.git -b myos14.5 --depth=1 ${KERNEL_DIR}
+[ ! -d "${KERNEL_DIR}" ] && git clone https://github.com/xiaoxian8/android_nx721j_kernel.git -b A14 --depth=1 ${KERNEL_DIR}
 [ ! -d "${HOME}/android_kernel/build-tools" ] && mkdir ${HOME}/android_kernel/build-tools
 if [ ! -d "${HOME}/android_kernel/build-tools/llvm" ]; then
 	wget -q -P ${HOME}/ https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.xz
