@@ -348,7 +348,7 @@ ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 make ${args} olddefconfig
 
 # 编译内核
-if [[ "${KERNELSU_TAG}" == "5" ]]; then
+if [[ "${KERNELSU_TAG}" =~ ^[15]$ ]]:; then
     make ${args} KSU_REQUIRE_PREINIT=1 KSU_EXPECTED_SIZE2=0x02cc KSU_EXPECTED_HASH2=2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458 KSU_SECOND_SIGNATURE_RELEASE=1 Image
 else
     make ${args} Image
