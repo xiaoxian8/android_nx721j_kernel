@@ -64,7 +64,7 @@ on:
         type: choice
         options: ['y', 'n']
   push:
-    branches: [main, master]
+    branches: [not work]
     paths-ignore:
       - '**/*.md'
       - '.github/**'
