@@ -31,7 +31,7 @@ sukisu() {
 	}
 # BaKaSU
 bakasu() {
-	curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s dev
+	curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s main
 	KSU_BRANCH="-BaKaSU"
 }
 # FinaSU
