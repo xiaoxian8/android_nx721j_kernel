@@ -301,7 +301,7 @@ fi
 
 # NoMount 支持
 if [[ "${NOMOUNT_STAT}" =~ ^[yY]$ ]]; then
-curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
+curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s master
 export NOMOUNT_V="+NoMount"
 fi
 
