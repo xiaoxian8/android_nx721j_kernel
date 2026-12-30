@@ -377,10 +377,8 @@ ${KERNEL_DIR}/scripts/config --file ${MODULES_OUT}/.config \
         -e LTO_CLANG_THIN \
         -d LTO_CLANG_FULL \
         -e THINLTO \
-        -d PM_DEBUG \
-        -d PM_ADVANCED_DEBUG \
-        -d PM_SLEEP_DEBUG
-
+        -d PM_DEBUG 
+		
 make ${mod_args} olddefconfig
 
 make ${mod_args} modules
