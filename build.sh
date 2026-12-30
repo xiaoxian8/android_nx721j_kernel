@@ -343,7 +343,9 @@ ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 	-e THINLTO \
 	-d PM_DEBUG \
 	-d PM_ADVANCED_DEBUG \
-	-d PM_SLEEP_DEBUG
+	-d PM_SLEEP_DEBUG \
+	-e BTRFS_FS \
+	-e BTRFS_FS_POSIX_ACL
 
 make ${args} olddefconfig
 
